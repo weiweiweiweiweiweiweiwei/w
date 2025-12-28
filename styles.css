@@ -1,0 +1,147 @@
+/* --- Google 現代幾何風格基礎 --- */
+:root {
+    --bg: #f9f9f9;
+    --text: #1a1a1a;
+    --primary: #4285F4; /* Google Blue */
+    --red: #EA4335;
+    --yellow: #FBBC05;
+    --green: #34A853;
+    --card-bg: #ffffff;
+    --border: #202124;
+    --dot-color: #ddd;
+}
+
+[data-theme="dark"] {
+    --bg: #1d1d1d;
+    --text: #e8eaed;
+    --card-bg: #1c1c1c;
+    --border: #e8eaed;
+    --dot-color: #575757;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+    transition: 0.3s;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+    line-height: 1.6;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+/* --- 導覽列 --- */
+nav {
+    height: 70px;
+    background: var(--card-bg);
+    border-bottom: 3px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.logo { font-size: 1.4rem; font-weight: 900; color: var(--text); }
+.logo span { color: var(--primary); }
+.nav-links { list-style: none; display: flex; }
+.nav-links li a { 
+    text-decoration: none; 
+    color: var(--text); 
+    margin: 0 15px; 
+    font-weight: 700;
+}
+.nav-links li a.active { padding-bottom:4px;border-bottom: 3px solid var(--primary); }
+.mode-btn { 
+    background: var(--border); 
+    color: var(--bg); 
+    padding: 5px 12px; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: bold;
+}
+
+/* --- 首頁 Hero --- */
+.hero { position: relative; padding: 100px 0; overflow: hidden; }
+.avatar-wrapper { position: relative; width: 220px; }
+.avatar { 
+    width: 200px; height: 200px; 
+    border-radius: 20px; 
+    border: 5px solid var(--border); 
+    object-fit: cover;
+    background: #fff;
+}
+.avatar-deco {
+    position: absolute; top: 15px; right: 0; width: 60px; height: 60px;
+    background: var(--yellow); border-radius: 50%; z-index: -1;
+}
+.intro-box { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+.text-blue { color: var(--primary); font-weight: 900; }
+.info-card { 
+    background: var(--card-bg); border: 2px solid var(--border); 
+    padding: 20px; margin-top: 20px; box-shadow: 10px 10px 0 var(--border);
+}
+
+/* --- 自訂主題區 --- */
+.theme-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+.cat-img { 
+    width: 100%; border: 3px solid var(--border); border-radius: 50% 50% 0 0; 
+}
+.badge { background: var(--green); color: white; padding: 3px 10px; border-radius: 50px; font-size: 0.8rem; }
+
+/* --- 作品集列表 --- */
+.portfolio-grid { 
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; margin-top: 50px;
+}
+.project-card {
+    background: var(--card-bg); border: 3px solid var(--border);
+    transition: transform 0.3s; position: relative;
+    box-shadow: 6px 6px 0 var(--border);
+}
+.project-card:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--red); }
+.project-img { width: 100%; height: 200px; object-fit: cover; border-bottom: 3px solid var(--border); }
+.project-body { padding: 20px; }
+.content-three p { font-size: 0.9rem; margin-bottom: 8px; }
+.link-btn, .btn { 
+    display: inline-block; padding: 8px 20px; background: var(--border); 
+    color: var(--bg); text-decoration: none; margin-top: 15px; border: none; cursor: pointer;
+}
+.multi-links a { text-decoration: none; color: var(--primary); font-weight: 700; margin-right: 15px; }
+
+/* --- 彈窗 Modal --- */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center;
+    backdrop-filter: blur(8px);
+}
+.modal-wrapper {
+    position: relative; max-width: 90%; background: white; 
+    border: 4px solid var(--border); padding: 10px;
+}
+.modal-deco-yellow {
+    position: absolute; top: -30px; left: -30px; width: 60px; height: 60px;
+    background: var(--yellow); z-index: -1;
+}
+#modal-img { max-width: 100%; max-height: 80vh; display: block; border: 2px solid #000; }
+.modal-close {
+    position: absolute; top: -20px; right: -20px; width: 40px; height: 40px;
+    background: var(--red); color: white; text-align: center; line-height: 40px;
+    font-size: 1.5rem; cursor: pointer; font-weight: bold; border-radius: 50%;
+}
+
+/* --- RWD 手機版調整 --- */
+@media (max-width: 768px) {
+    .theme-layout, .intro-box { grid-template-columns: 1fr; flex-direction: column; text-align: center; }
+    .nav-links { display: none; }
+}
+
+footer { padding: 50px 0; text-align: center; border-top: 2px solid var(--border); margin-top: 100px; font-weight: 700; }
